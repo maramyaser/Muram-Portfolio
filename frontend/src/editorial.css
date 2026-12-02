@@ -299,3 +299,34 @@
   background-repeat: no-repeat, no-repeat;
   background-blend-mode: normal;
 }
+
+
+/* Mobile: fixed cord gutter and matching rope/handle coordinates. */
+.ed-page .ed-arrow-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -.12em; margin-left: .35em; }
+.ed-pull { top: 0; transform: translate3d(0, calc(var(--cord-length, 0px) - 15px), 0); will-change: transform; }
+.ed-rope { border-radius: 0 0 7px 7px; }
+.ed-pull:hover { animation: none; }
+@media (max-width: 760px) {
+  .ed-page { overflow-x: clip; }
+  .ed-nav { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px 6px; padding: 12px 14px; text-align: center; }
+  .ed-nav a { font-size: clamp(.68rem, 2.65vw, .88rem); padding: 7px 0; justify-self: center; }
+  .ed-hero { padding: 34px 0 34px 6%; gap: 24px; }
+  .ed-hero-copy { min-width: 0; padding-right: 6%; }
+  .ed-hero .ed-signature { font-size: clamp(4.5rem, 22vw, 8rem); margin-bottom: -.08em; }
+  .ed-hero h2 { font-size: clamp(1.9rem, 7.9vw, 3.8rem); letter-spacing: -.05em; }
+  .ed-actions { margin-top: 24px; gap: 10px; }
+  .ed-button { padding: 12px 18px; font-size: .9rem; flex: 1; }
+  .ed-socials { margin-top: 22px; }
+  .ed-portrait { margin-left: 0; height: clamp(260px, 86vw, 480px); }
+  .ed-portrait img { bottom: 0; margin: 0; }
+  .ed-page > section, .ed-page > footer, .ed-about { padding-left: 6%; padding-right: 82px; }
+  .ed-page .project-box, .ed-page .project-body, .ed-page .journey-card { min-width: 0; overflow-wrap: anywhere; }
+  .ed-page .project-description { font-size: .94rem; }
+  .ed-page .project-link { padding: 10px 12px; font-size: .8rem; }
+  .ed-page .gallery-grid { columns: 1; }
+  .ed-rope { width: 7px; }
+  .ed-rope-main { left: -3.5px; }
+  .ed-rope-short { left: 20px; height: calc(var(--cord-length) - 30px); }
+  .ed-pull { left: -17px; width: 65px; height: 88px; scale: none; transform: translate3d(0, calc(var(--cord-length, 0px) - 8px), 0); }
+  .ed-handle-art { width: 65px; height: 88px; top: -22.5px; filter: drop-shadow(1px 2px 2px #2d000035); }
+}

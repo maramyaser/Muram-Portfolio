@@ -199,7 +199,7 @@ function ProjectCard({ project, index, featured, stagger }) {
             rel="noopener noreferrer"
             className="project-link"
         >
-            GitHub ↗
+            GitHub <svg className="ed-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
         </a>
     )}
 
@@ -210,7 +210,7 @@ function ProjectCard({ project, index, featured, stagger }) {
             rel="noopener noreferrer"
             className="project-link"
         >
-            Live Demo ↗
+            Live Demo <svg className="ed-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
         </a>
     )}
 
@@ -229,7 +229,7 @@ function ProjectCard({ project, index, featured, stagger }) {
                     rel="noopener noreferrer"
                     className="project-link"
                 >
-                    {link.label} ↗
+                    {link.label} <svg className="ed-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
                 </a>
             ))}
 </div>
