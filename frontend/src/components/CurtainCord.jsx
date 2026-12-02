@@ -3,40 +3,67 @@ import { useEffect, useRef, useState } from "react";
 const sections = ["about", "projects", "experience", "gallery", "skills", "contact"];
 
 export default function CurtainCord() {
-  const [position, setPosition] = useState(null);
-  const [pull, setPull] = useState(0);
+  const cordRef = useRef(null);
+  const pullRef = useRef(0);
   const drag = useRef(null);
   const suppressClick = useRef(false);
 
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const wrapper = document.querySelector(".ed-page");
-        const backdrop = document.querySelector(".ed-portrait-backdrop");
-        const about = document.getElementById("about");
-        if (!wrapper || !backdrop || !about) return;
-        const origin = wrapper.getBoundingClientRect();
-        const anchor = backdrop.getBoundingClientRect();
-        const start = anchor.bottom - origin.top - 32;
-        const minTip = Math.max(start + 125, about.getBoundingClientRect().top - origin.top + 125);
-        const end = wrapper.scrollHeight - 210;
-        const tip = Math.min(end, Math.max(minTip, window.innerHeight * .54 - origin.top));
-        setPosition({ top: start, left: anchor.left - origin.left + anchor.width * .72, length: Math.max(30, tip - start) });
-      });
-    };
-    const observer = new ResizeObserver(update);
     const wrapper = document.querySelector(".ed-page");
-    if (wrapper) observer.observe(wrapper);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    const backdrop = document.querySelector(".ed-portrait-backdrop");
+    const about = document.getElementById("about");
+    const el = cordRef.current;
+    if (!wrapper || !backdrop || !about || !el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0, last = 0, current = null, geometry = null;
+    function measure() {
+      const origin = wrapper.getBoundingClientRect();
+      const anchor = backdrop.getBoundingClientRect();
+      const mobile = window.innerWidth <= 760;
+      const start = anchor.bottom - origin.top - 32;
+      geometry = {
+        start,
+        min: Math.max(start + 125, about.getBoundingClientRect().top - origin.top + 125),
+        max: wrapper.scrollHeight - 210,
+        pageTop: origin.top + window.scrollY,
+      };
+      el.style.top = start + "px";
+      el.style.left = (mobile ? wrapper.clientWidth - 58 : Math.min(wrapper.clientWidth - 112, anchor.left - origin.left + anchor.width * .72)) + "px";
+      schedule();
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(tick); }
+    function tick(now) {
+      frame = 0;
+      if (!geometry) return;
+      const g = geometry;
+      const target = Math.max(50, Math.min(g.max, Math.max(g.min, window.scrollY - g.pageTop + window.innerHeight * .54)) - g.start) + pullRef.current;
+      const dt = last ? Math.min(now - last, 50) : 16.7;
+      last = now;
+      current = current === null || reduced.matches ? target : current + (target - current) * (1 - Math.exp(-dt / 75));
+      if (Math.abs(target - current) < .3) current = target;
+      el.style.setProperty("--cord-length", current + "px");
+      el.style.visibility = "visible";
+      if (current !== target || drag.current !== null) schedule();
+      else last = 0;
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(wrapper);
+    observer.observe(backdrop);
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", measure);
+    const wake = () => schedule();
+    el.addEventListener("pointermove", wake);
+    el.addEventListener("pointerup", wake);
+    el.addEventListener("pointercancel", wake);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measure);
+      el.removeEventListener("pointermove", wake);
+      el.removeEventListener("pointerup", wake);
+      el.removeEventListener("pointercancel", wake);
     };
   }, []);
 
@@ -47,16 +74,15 @@ export default function CurtainCord() {
     else document.getElementById("home")?.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
   }
 
-  if (!position) return null;
   return (
-    <div className="ed-cord" style={{ top: position.top, left: position.left, "--cord-length": position.length + pull + "px" }}>
+    <div className="ed-cord" ref={cordRef} style={{ visibility: "hidden" }}>
       <span className="ed-rope ed-rope-main" aria-hidden="true"/>
       <span className="ed-rope ed-rope-short" aria-hidden="true"/>
       <button type="button" className="ed-pull" aria-label="Pull to explore next section"
         onPointerDown={e => { if (e.button !== 0) return; drag.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }}
-        onPointerMove={e => { if (drag.current !== null) setPull(Math.max(0, Math.min(65, e.clientY - drag.current))); }}
-        onPointerUp={e => { const distance = drag.current === null ? 0 : e.clientY - drag.current; drag.current = null; setPull(0); if (distance > 24) { suppressClick.current = true; next(); } }}
-        onPointerCancel={() => { drag.current = null; setPull(0); }}
+        onPointerMove={e => { if (drag.current !== null) pullRef.current = Math.max(0, Math.min(65, e.clientY - drag.current)); }}
+        onPointerUp={e => { const distance = drag.current === null ? 0 : e.clientY - drag.current; drag.current = null; pullRef.current = 0; if (distance > 24) { suppressClick.current = true; next(); } }}
+        onPointerCancel={() => { drag.current = null; pullRef.current = 0; }}
         onClick={e => { if (suppressClick.current && e.detail !== 0) { suppressClick.current = false; return; } suppressClick.current = false; next(); }}>
         <svg className="ed-handle-art" viewBox="0 0 130 176" aria-hidden="true">
           <defs>

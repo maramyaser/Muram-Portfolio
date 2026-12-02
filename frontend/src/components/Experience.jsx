@@ -60,7 +60,7 @@ function JourneyNode({ item, index, openImages }) {
                 <p>
                     {item.description}
                 </p>
-                {item.images?.length > 0 && <button type="button" className="certificate-view-btn" onClick={() => openImages(item.images.map((src, i) => ({src, caption: `${item.title} — ${i + 1}`})))}>View {item.type === "certificate" ? "certificate" : "photos"} ↗</button>}
+                {item.images?.length > 0 && <button type="button" className="certificate-view-btn" onClick={() => openImages(item.images.map((src, i) => ({src, caption: `${item.title} — ${i + 1}`})))}>View {item.type === "certificate" ? "certificate" : "photos"} <svg className="ed-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button>}
 
             </div>
 
