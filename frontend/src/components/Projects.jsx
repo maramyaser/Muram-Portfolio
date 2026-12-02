@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { PROJECTS } from "../data/projects";
 import { useReveal } from "../hooks/useReveal";
-import { useTilt } from "../hooks/useTilt";
 import "../Projects.css";
 
 
@@ -160,26 +159,21 @@ function MediaViewer({ project, media }) {
 
 function ProjectCard({ project, index, featured, stagger }) {
     const [revealRef, isVisible] = useReveal({ threshold: 0.15 });
-    const { ref: tiltRef, onMouseMove, onMouseLeave } = useTilt(featured ? 3 : 6);
 
     const setRefs = (node) => {
         revealRef.current = node;
-        tiltRef.current = node;
     };
 
     const media = project.media || [];
 
     return (
         <div
-            className={`project-box tilt-card reveal-up ${isVisible ? "in-view" : ""} ${
+            className={`project-box reveal-up ${isVisible ? "in-view" : ""} ${
                 featured ? "featured" : ""
             }`}
             style={{ "--stagger": stagger }}
             ref={setRefs}
-            onMouseMove={onMouseMove}
-            onMouseLeave={onMouseLeave}
         >
-            <div className="tilt-card-glare" aria-hidden="true"></div>
 
             <MediaViewer project={project} media={media} />
 
@@ -229,7 +223,7 @@ function ProjectCard({ project, index, featured, stagger }) {
             )
             .map((link) => (
                 <a
-                    key={link.id}
+                    key={link.url}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -250,17 +244,17 @@ function Projects() {
 
     return (
         <section id="projects" className="projects-section">
-            <span className="star star1">✦</span>
-            <span className="star star2">✦</span>
-            <span className="star star3">✦</span>
-            <span className="star star4">✦</span>
-            <span className="star star5">✦</span>
+
+
+
+
+
             <div
                 className={`projects-header reveal-up ${headerVisible ? "in-view" : ""}`}
                 ref={headerRef}
             >
-                <p>MY WORK</p>
-                <h2>Selected Projects</h2>
+                <p>03 / MY WORK</p>
+                <h2>Selected <em>projects.</em></h2>
             </div>
 
             {projects.length === 0 ? (

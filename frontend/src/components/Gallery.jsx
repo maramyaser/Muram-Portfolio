@@ -39,8 +39,8 @@ export default function Gallery() {
   return (
     <section id="gallery" className="gallery-section">
       <div className="gallery-heading">
-        <span>BEYOND THE CODE</span>
-        <h2>Moments in My Orbit<span className="orange-period">.</span></h2>
+        <span>05 / BEYOND THE CODE</span>
+        <h2>A visual <em>journal.</em></h2>
         <p>A visual journal of programs, communities, challenges, and the moments in between.</p>
       </div>
 
@@ -52,6 +52,7 @@ export default function Gallery() {
                 type="button"
                 key={category}
                 className={filter === category ? "active" : ""}
+                aria-pressed={filter === category}
                 onClick={() => { setFilter(category); setSelected(null); }}
               >
                 {category}
