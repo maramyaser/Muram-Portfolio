@@ -31,7 +31,7 @@ function SkillGroup({ group, index }) {
             style={{ "--stagger": index }}
             ref={ref}
         >
-            <h3>{group.title}</h3>
+            <h3><span className="ed-skill-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{group.title}</h3>
             <div className="skill-tags">
                 {group.tags.map((tag) => (
                     <span key={tag} className="skill-tag">
@@ -48,17 +48,17 @@ function Skills() {
 
     return (
         <section id="skills" className="section-skills">
-            <span className="star star1">✦</span>
-            <span className="star star2">✦</span>
-            <span className="star star3">✦</span>
-            <span className="star star4">✦</span>
-            <span className="star star5">✦</span>
+
+
+
+
+
             <div
                 className={`section-title reveal-up ${titleVisible ? "in-view" : ""}`}
                 ref={titleRef}
             >
-                <p>MY TOOLKIT</p>
-                <h2>Skills</h2>
+                <p>06 / MY TOOLKIT</p>
+                <h2>Tools for <em>building.</em></h2>
             </div>
 
             <div className="skills-grid">

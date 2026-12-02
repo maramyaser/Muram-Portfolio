@@ -1,6 +1,5 @@
 import { useReveal } from "../hooks/useReveal";
 import "../Experience.css";
-import SpaceBackground from "../components/SpaceBackground";
 
 
 import { JOURNEY } from "../data/experience";
@@ -27,7 +26,7 @@ function JourneyNode({ item, index, openImages }) {
         >
 
             <div className="journey-star">
-                <span>✦</span>
+                <span>{String(index + 1).padStart(2, "0")}</span>
             </div>
 
 
@@ -82,35 +81,9 @@ function Experience() {
             id="experience"
             className="section-experience"
         >
-            
-            <SpaceBackground />
-            <span className="star star1">✦</span>
-            <span className="star star2">✦</span>
-            <span className="star star3">✦</span>
-            <span className="star star4">✦</span>
-            <span className="star star5">✦</span>
 
-            {/* Background stars */}
 
-            <span className="space-star space-star-1">
-                ✦
-            </span>
 
-            <span className="space-star space-star-2">
-                ·
-            </span>
-
-            <span className="space-star space-star-3">
-                ✦
-            </span>
-
-            <span className="space-star space-star-4">
-                ·
-            </span>
-
-            <span className="space-star space-star-5">
-                ✦
-            </span>
 
 
             {/* Header */}
@@ -125,15 +98,15 @@ function Experience() {
             >
 
                 <p>
-                    MY JOURNEY
+                    04 / MY JOURNEY
                 </p>
 
                 <h2>
-                    Experience & Certifications
+                    Experience &amp; <em>certifications.</em>
                 </h2>
 
                 <span className="journey-subtitle">
-                    A constellation of the things I've learned,
+                    A record of the things I've learned,
                     built, and achieved.
                 </span>
 

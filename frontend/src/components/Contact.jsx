@@ -12,17 +12,17 @@ function Contact() {
 
     return (
         <section id="contact" className="section-contact">
-            <span className="star star1">✦</span>
-            <span className="star star2">✦</span>
-            <span className="star star3">✦</span>
-            <span className="star star4">✦</span>
-            <span className="star star5">✦</span>
+
+
+
+
+
             <div
                 className={`contact-box reveal-up ${isVisible ? "in-view" : ""}`}
                 ref={ref}
             >
-                <p className="section-title-eyebrow">LET'S CONNECT</p>
-                <h2>Have a project in mind?</h2>
+                <p className="section-title-eyebrow">07 / LET'S CONNECT</p>
+                <h2>Let's start a <em>conversation.</em></h2>
                 <p className="contact-copy">
                     I'm always open to discussing new opportunities,
                     collaborations, or just talking about software and AI.
@@ -30,9 +30,9 @@ function Contact() {
 
                 <a
                    href="mailto:maramy636@gmail.com?subject=Hello%20Muram"
-                   className="contact-cta magnetic-button"
+                   className="contact-cta"
                  >
-                    <span>Say Hello</span>
+                    <span>Say Hello ↗</span>
                 </a>
 
                 <div className="contact-socials">

@@ -33,12 +33,13 @@
 }
 
 html {
+    background-color: #6D0808;
     scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Roboto', sans-serif;
-    background-color: var(--bg);
+    background-color: #6D0808;
     color: var(--text-primary);
     overflow-x: hidden;
 }
