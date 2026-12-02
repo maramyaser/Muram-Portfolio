@@ -1,72 +1,13 @@
-import { useReveal } from "../hooks/useReveal";
-
-
-const SKILLS = [
-    { title: "Software", subtitle: "Engineering" },
-    { title: "Full stack", subtitle: "Developer" },
-    { title: "Passionate", subtitle: " Learner" },
-];
-
-function About() {
-    const [titleRef, titleVisible] = useReveal();
-    const [textRef, textVisible] = useReveal();
-    const [cardRef, cardVisible] = useReveal();
-
-    return (
-        <section id="about" className="section-about">
-            
-            <span className="star star1">✦</span>
-            <span className="star star2">✦</span>
-            <span className="star star3">✦</span>
-            <span className="star star4">✦</span>
-            <span className="star star5">✦</span>
-            <div
-                className={`section-title reveal-up ${titleVisible ? "in-view" : ""}`}
-                ref={titleRef}
-            >
-                <p>GET TO KNOW ME</p>
-                <h2>About Me</h2>
-            </div>
-
-            <div className="about-content">
-                <div
-                    className={`reveal-left ${textVisible ? "in-view" : ""}`}
-                    ref={textRef}
-                >
-                    <h3>Building technology with purpose.</h3>
-
-                    <p>
-                        I am a Software Engineering student passionate
-                        about software development, artificial
-                        intelligence, and creating solutions that
-                        make a real impact.
-                    </p>
-
-                    <p>
-                        I enjoy turning ideas into practical applications,
-                        from web platforms to AI-powered projects and
-                        innovative technologies.
-                    </p>
-                </div>
-
-                <div
-                    className={`about-card reveal-right ${cardVisible ? "in-view" : ""}`}
-                    ref={cardRef}
-                >
-                    {SKILLS.map((skill, index) => (
-                        <div
-                            key={skill.title}
-                            className="about-card-item"
-                            style={{ "--stagger": index }}
-                        >
-                            <strong>{skill.title}</strong>
-                            <span>{skill.subtitle}</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+export default function About() {
+  return (
+    <section id="about" className="ed-about">
+      <div className="ed-about-copy">
+        <p className="ed-eyebrow">02 / About me</p>
+        <h2>Curiosity is the beginning<br className="ed-desktop-break"/> of <em>great things.</em></h2>
+        <p className="ed-intro">Software Engineering student, ambitious and passionate about exploring software engineering to its fullest.</p>
+        <p>Driven by curiosity, a desire to learn, and the excitement of discovering what's possible through technology. Currently exploring, building, learning, and finding where my passion truly lies.</p>
+        <p className="ed-motif">Explore. Build. Learn. Discover.</p>
+      </div>
+    </section>
+  );
 }
-
-export default About;
