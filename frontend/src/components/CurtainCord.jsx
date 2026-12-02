@@ -19,7 +19,7 @@ export default function CurtainCord() {
         if (!wrapper || !backdrop || !about) return;
         const origin = wrapper.getBoundingClientRect();
         const anchor = backdrop.getBoundingClientRect();
-        const start = anchor.bottom - origin.top;
+        const start = anchor.bottom - origin.top - 32;
         const minTip = Math.max(start + 125, about.getBoundingClientRect().top - origin.top + 125);
         const end = wrapper.scrollHeight - 210;
         const tip = Math.min(end, Math.max(minTip, window.innerHeight * .54 - origin.top));
@@ -52,7 +52,7 @@ export default function CurtainCord() {
     <div className="ed-cord" style={{ top: position.top, left: position.left, "--cord-length": position.length + pull + "px" }}>
       <span className="ed-rope ed-rope-main" aria-hidden="true"/>
       <span className="ed-rope ed-rope-short" aria-hidden="true"/>
-      <button type="button" className="ed-pull" aria-label="Pull to explore next section" title="Pull to explore"
+      <button type="button" className="ed-pull" aria-label="Pull to explore next section"
         onPointerDown={e => { if (e.button !== 0) return; drag.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={e => { if (drag.current !== null) setPull(Math.max(0, Math.min(65, e.clientY - drag.current))); }}
         onPointerUp={e => { const distance = drag.current === null ? 0 : e.clientY - drag.current; drag.current = null; setPull(0); if (distance > 24) { suppressClick.current = true; next(); } }}
@@ -73,7 +73,6 @@ export default function CurtainCord() {
           {Array.from({length: 31}, (_, i) => <path key={i} d={`M${68+i*20/30} 43 Q${66+i*24/30} 92 ${49+i*59/30} ${157 + Math.sin(i/30*Math.PI)*4}`} fill="none" stroke={i%3===0?"#d0dbb0":i%3===1?"#34492f":"#82976b"} strokeWidth=".8" opacity=".85"/>)}
           {[27,31,35,39].map(y=><path key={y} d={`M69 ${y} Q78 ${y+4} 87 ${y}`} fill="none" stroke="#c5d1a8" strokeWidth="1.8"/>)}
         </svg>
-        <span className="ed-pull-hint">Pull to explore ↓</span>
       </button>
     </div>
   );
