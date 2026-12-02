@@ -15,7 +15,6 @@ export default function Hero() {
       <div className="ed-hero-copy">
         <h1 className="ed-signature">muram</h1>
         <h2>Software engineer</h2>
-        <p>Exploring technology, building ideas, and discovering what's possible.</p>
         <div className="ed-actions">
           <a className="ed-button" href={import.meta.env.BASE_URL + "CV.pdf"} target="_blank" rel="noopener noreferrer">View CV</a>
           <a className="ed-button" href="#about">About Me</a>
